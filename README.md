@@ -1,3 +1,9 @@
+> **About this fork.** This is my copy of Team Yo_Error_404's repo for **WRO Future Engineers 2026**. The original is [BMWareSPEEDY/WRO_yo_error_404](https://github.com/BMWareSPEEDY/WRO_yo_error_404). The team was Rohan Mishra, Anvay Varshney and Ayansh Paliwal.
+>
+> **Result:** 10th at the WRO India nationals, selected for **WRO Asia Pacific 2026**, where we placed **7th** (teams from 13 nations).
+>
+> **My part:** embedded systems and hardware: 3D CAD, the modular chassis, the parallel steering linkage and microcontroller integration.
+
 # Yo_Error_404 — WRO Future Engineers 2026
 
 Welcome to the official GitHub repository for **Team Yo_Error_404** (representing **The International School Bangalore** and **National Public School Koramangala**), competing in the **WRO Future Engineers 2026** competition.
@@ -81,3 +87,8 @@ To explore or build either iteration of our vehicle:
 - **Ayansh Paliwal** (Grade 9, The International School Bangalore) — Power System Design, Firmware Development, System Testing
 
 Special thanks to **YoLab**, **WRO Association**, **India STEM Foundation**, our schools, and our families for their incredible support throughout our engineering journey.
+
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
