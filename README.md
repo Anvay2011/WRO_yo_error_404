@@ -1,6 +1,6 @@
 > **About this fork.** This is my copy of Team Yo_Error_404's repo for **WRO Future Engineers 2026**. The original is [BMWareSPEEDY/WRO_yo_error_404](https://github.com/BMWareSPEEDY/WRO_yo_error_404). The team was Rohan Mishra, Anvay Varshney and Ayansh Paliwal.
 >
-> **Result:** 10th at the WRO India nationals, selected for **WRO Asia Pacific 2026**, where we placed **7th** (teams from 13 nations).
+> **Result:** 10th at the WRO India nationals, selected for the **WRO Asia Pacific Open 2026** in Hyderabad, where we placed **7th** in Future Engineers (teams from 13 nations).
 >
 > **My part:** embedded systems and hardware: 3D CAD, the modular chassis, the parallel steering linkage and microcontroller integration.
 
