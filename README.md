@@ -6,6 +6,8 @@
 
 # Yo_Error_404 — WRO Future Engineers 2026
 
+<p align="center"><img src="./v2/v-photos/car.jpg" width="520" alt="Our Version 2 car, side view"></p>
+
 ▶️ **[Watch our car testing at the WRO Asia Pacific Open 2026](https://youtu.be/ulBO7yolLjc)**
 
 Welcome to the official GitHub repository for **Team Yo_Error_404** (representing **The International School Bangalore** and **National Public School Koramangala**), competing in the **WRO Future Engineers 2026** competition.
@@ -25,7 +27,7 @@ Welcome to the official GitHub repository for **Team Yo_Error_404** (representin
 ### Team Member Profiles
 
 - **Rohan Mishra (Grade 10 — The International School Bangalore)**:
-  Rohan Mishra is a Grade 10 student situated at The International School Bangalore. He has been coding since he was a kid and holds a deep interest in STEM, vision processing algorithms, and basketball. Rohan brings prior competitive experience from an earlier WRO season as well as other national and international robotics events, including **MATE ROV 2026**. On Team Yo_Error_404, Rohan leads the computer vision processing pipeline, real-time HSV color segmentation, OpenCV pillar classification, and high-level autonomous trajectory planning.
+  Rohan Mishra is a Grade 10 student situated at The International School Bangalore. He has been coding since he was a kid and holds a deep interest in STEM, vision processing algorithms, and basketball. Rohan brings prior competitive experience from an earlier WRO season as well as other national and international robotics events, including **MATE ROV 2026**. On Team Yo_Error_404, Rohan leads the computer vision processing pipeline, YOLO pillar detection on Version 2 (HSV color segmentation on Version 1), and high-level autonomous trajectory planning.
 
 - **Anvay Varshney (Grade 10 — National Public School, Koramangala)**:
   Anvay Varshney is a Grade 10 student at National Public School, Koramangala, with a strong passion for robotics, programming, and mechanical engineering. He has been building and experimenting with technology from a young age and has competed in several national and international robotics competitions, including **MATE ROV**. Anvay has taken on leadership roles in robotics teams and at his school, where he actively mentors younger students to foster interest in STEM. On Team Yo_Error_404, Anvay serves as the Embedded Systems & Hardware Architecture Lead, heading 3D CAD mechanical modeling (in Onshape/KiCad), modular chassis fabrication, parallel steering linkage design, and microcontroller integration.
@@ -37,7 +39,7 @@ Welcome to the official GitHub repository for **Team Yo_Error_404** (representin
 
 This repository is organized into two primary versions documenting our complete iterative engineering journey:
 - **[`v1/`](./v1/) — Prototype Vehicle (Version 1)**: Initial vehicle design featuring the legacy metal-frame lower deck, HC-SR04 ultrasonic sensors, Ackermann steering linkage, L298N motor driver, dual battery packs, and early software routines.
-- **[`v2/`](./v2/) — Final Competition Vehicle (Version 2)**: Fully upgraded competition autonomous vehicle featuring a 3-layer modular acrylic chassis, 4× VL53L0X Time-of-Flight laser sensors via TCA9548A multiplexer, 7semi MD10112 MOSFET motor driver, JGB37-520 motor with magnetic encoder, 20kg DS3218 Digital Servo parallel steering, isolated 3-domain power supply, and 60 FPS OpenCV vision pipeline on Raspberry Pi 5 + ESP32-C3 Super Mini.
+- **[`v2/`](./v2/) — Final Competition Vehicle (Version 2)**: Fully upgraded competition autonomous vehicle featuring a 3-layer modular acrylic chassis, 4× VL53L0X Time-of-Flight laser sensors via TCA9548A multiplexer, 7semi MD10112 MOSFET motor driver, JGB37-520 motor with magnetic encoder, 20kg DS3218 Digital Servo parallel steering, isolated 3-domain power supply, and a YOLOv8n pillar detector on Raspberry Pi 5 + ESP32-C3 Super Mini.
 
 ---
 
@@ -61,7 +63,7 @@ This repository is organized into two primary versions documenting our complete 
 | **Chassis Construction** | 2-Deck Metal Base + Acrylic Upper Deck | 3-Layer Modular Laser-Cut Acrylic Chassis | Sub-5-minute component servicing; vibration isolation between layers. |
 | **Drive Transmission** | Standard 3D-Printed PLA Couplers | 100% Infill High-Ductility PETG Couplers | Drive shaft lifespan increased from 8–12 cycles to >100 cycles without failure. |
 | **Power Infrastructure** | Dual Li-ion Packs (Shared Rails) | Isolated 3-Domain Power Rails (12V, 7.4V, 3.3V/5V) | 0 logic brownouts across 100+ continuous high-load stress cycles. |
-| **Vision & Camera** | Pi Camera Module 3 Static Mount | Pi Camera Module 3 Wide Angle ($120^\circ$ FOV) Top Mast | Vision frame rate increased to 60 FPS; eliminated blind spots up to 150 cm horizon. |
+| **Vision & Camera** | Pi Camera Module 3 Static Mount | Pi Camera Module 3 Wide Angle ($120^\circ$ FOV) Top Mast | Wider view of the track; eliminated blind spots up to 150 cm horizon. |
 
 ---
 

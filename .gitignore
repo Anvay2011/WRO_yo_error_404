@@ -6,3 +6,7 @@
 ehthumbs.db
 Thumbs.db
 *.log
+
+# Arduino build output
+build/
+__pycache__/

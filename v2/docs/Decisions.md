@@ -73,4 +73,4 @@ The JGB37-520 delivers high continuous torque, robust metal gearing, and physica
 
 **Decision.** Split compute tasks between a Raspberry Pi 5 (4GB) master visual brain and an ESP32-C3 Super Mini real-time hardware co-processor communicating via Serial UART (115200 baud).
 
-**Why.** Running computer vision (OpenCV at 60 FPS) and real-time control (100 Hz sensor polling & PWM generation) on a single processor caused OS latency spikes that dropped the control loop from 100 Hz to 45 Hz. Splitting tasks guarantees deterministic 100 Hz motor and steering control on the ESP32-C3 while allowing the Pi 5 to run high-level visual tracking without lag.
+**Why.** Running computer vision and real-time control (100 Hz sensor polling & PWM generation) on a single processor caused OS latency spikes that dropped the control loop from 100 Hz to 45 Hz. Splitting tasks guarantees deterministic 100 Hz motor and steering control on the ESP32-C3 while allowing the Pi 5 to run high-level visual tracking without lag.
