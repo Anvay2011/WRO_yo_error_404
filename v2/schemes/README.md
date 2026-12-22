@@ -27,7 +27,7 @@ This directory contains the electrical circuit schematics, microcontroller pin d
 
 | Component Reference | Part / Module Name | Primary Role & Description |
 |:-------------------|:-------------------|:---------------------------|
-| **Compute Brain** | Raspberry Pi 5 (4GB) | High-level computer vision processing, HSV color segmentation, state decision engine |
+| **Compute Brain** | Raspberry Pi 5 (4GB) | High-level computer vision processing, YOLO pillar detection, state decision engine |
 | **Co-Processor** | ESP32-C3 Super Mini | Low-level real-time hardware controller executing 100 Hz sensor polling, PID loops, and PWM output |
 | **Motor Driver** | 7semi MD10112 | High-current MOSFET H-bridge driver regulating drive motor speed and direction |
 | **I2C Multiplexer** | TCA9548A | 8-Channel I2C multiplexer (`0x70`) resolving address conflicts across 4 ToF sensors |

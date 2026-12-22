@@ -35,7 +35,7 @@ This repository serves as a fully detailed engineering report, containing comple
    - [Software Building Blocks Architecture](#software-building-blocks-architecture)
    - [Open Challenge Round State Machine & Flowcharts](#open-challenge-round-state-machine--flowcharts)
    - [Obstacle Challenge Round State Machine & Vision Flowcharts](#obstacle-challenge-round-state-machine--vision-flowcharts)
-   - [HSV Vision Segmentation & Pillar Detection Pipeline](#hsv-vision-segmentation--pillar-detection-pipeline)
+   - [YOLO Pillar Detection Pipeline](#yolo-pillar-detection-pipeline)
    - [Inter-Controller Communication Protocol Spec](#inter-controller-communication-protocol-spec)
    - [Closed-Loop Magnetic Encoder & Heading Engine](#closed-loop-magnetic-encoder--heading-engine)
    - [Programming Languages & Dependencies](#programming-languages--dependencies)
@@ -57,7 +57,7 @@ This repository serves as a fully detailed engineering report, containing comple
 Our autonomous vehicle is engineered from the ground up to solve both competition tasks in the WRO Future Engineers 2026 challenge:
 
 - **Open Challenge Round**: The **ESP32-C3 Super Mini** co-processor operates as an autonomous 100 Hz real-time control system. It polls four VL53L0X Time-of-Flight (ToF) laser distance sensors via a TCA9548A I2C multiplexer and an Adafruit BNO055 9-DOF IMU, running a deterministic PD wall-centering algorithm and PID orientation heading hold to navigate 12 complete track turns and execute an automated finish line push.
-- **Obstacle Challenge Round**: The vehicle transitions to a high-performance **Dual-Controller Architecture**. A **Raspberry Pi 5 (4GB)** functions as the visual brain, processing 60 FPS video input from a Pi Camera Module 3 (Wide) via OpenCV to classify red/green traffic sign pillars and magenta parking limiters. The Pi 5 streams high-level motion command packets over Serial UART (115200 baud) to the ESP32-C3, which manages low-level motor power and steering PWM actuation.
+- **Obstacle Challenge Round**: The vehicle transitions to a high-performance **Dual-Controller Architecture**. A **Raspberry Pi 5 (4GB)** functions as the visual brain, processing video from a Pi Camera Module 3 (Wide) with a YOLOv8n model (ONNX, about 18 FPS on the Pi 5) to detect the red and green traffic sign pillars. The Pi 5 streams high-level motion command packets over Serial UART (115200 baud) to the ESP32-C3, which manages low-level motor power and steering PWM actuation.
 
 ---
 
@@ -266,8 +266,8 @@ graph TD
 ```mermaid
 graph LR
     subgraph Master Brain: Raspberry Pi 5
-        A[Pi Camera Module 3] -->|60 FPS Video| B[OpenCV Vision Processing]
-        B -->|Color Segmentation| C[Pillar Detection & Path Planner]
+        A[Pi Camera Module 3] -->|640x360 Video| B[YOLOv8n Detector on ONNX Runtime]
+        B -->|Red / Green Boxes| C[Pillar Detection & Path Planner]
     end
 
     C -->|Serial UART 115200 Baud| D[ESP32-C3 Super Mini]
@@ -323,16 +323,14 @@ Vision capture is handled by a **Raspberry Pi Camera Module 3 (Wide Angle)** wit
 
 ```mermaid
 graph TD
-    A[CSI Video Capture: 60 FPS 640x480] --> B[Crop Region of Interest ROI: Track Floor]
-    B --> C[Convert BGR Image to HSV Color Space]
-    C --> D1[Red Color Threshold Mask]
-    C --> D2[Green Color Threshold Mask]
-    C --> D3[Magenta Color Threshold Mask]
-    D1 & D2 & D3 --> E[Apply Morphological Open/Close Filtering]
-    E --> F[Find Contours & Bounding Rectangles]
-    F --> G[Calculate Largest Contour Area & Pixel Center X]
-    G --> H[Classify Nearest Red/Green Pillar or Limit Line]
-    H --> I[Generate Steering Angle Correction Packet]
+    A[CSI Video Capture: 640x360, 30 FPS] --> B[Letterbox to 320x320]
+    B --> C[YOLOv8n Model on ONNX Runtime, about 18 FPS]
+    C --> D[Keep Red and Green Boxes with Confidence of 0.5 or More]
+    D --> E[Non-Maximum Suppression]
+    E --> F[Drop Boxes that are Too Small or Wider than a Pillar]
+    F --> G[Hue Check: Reject the Orange Mat Line Seen as Red]
+    G --> H[Estimate Distance from Box Size, Largest Box is Nearest]
+    H --> I[Generate Steering Command Packet]
 ```
 
 ### TCA9548A I2C Multiplexing Topology
@@ -361,7 +359,7 @@ Complete schematic schematics, KiCad source files, and wiring diagrams are catal
 
 | System Category | Component Name | Part Number / Specifications | Quantity | Primary Function |
 |:----------------|:---------------|:-----------------------------|:---------|:-----------------|
-| **Primary Compute** | Raspberry Pi 5 | 4GB LPDDR4X, Broadcom BCM2712 2.4GHz | 1 | Master visual brain, OpenCV pillar classification |
+| **Primary Compute** | Raspberry Pi 5 | 4GB LPDDR4X, Broadcom BCM2712 2.4GHz | 1 | Master visual brain, YOLO pillar detection |
 | **Co-Processor** | ESP32-C3 Super Mini | RISC-V 32-bit CPU, 160MHz, 400KB SRAM | 1 | Real-time 100 Hz hardware loop, sensor polling & PWM |
 | **Drive Motor** | JGB37-520 DC Motor | 12V, 320 RPM, $1.8\text{ kg}\cdot\text{cm}$, Steel Gearbox | 1 | Rear-wheel drive propulsion with quadrature encoder |
 | **Motor Driver** | 7semi MD10112 | Dual N-MOSFET H-Bridge, 10A Peak | 1 | High-efficiency 12V motor PWM control |
@@ -369,7 +367,7 @@ Complete schematic schematics, KiCad source files, and wiring diagrams are catal
 | **Distance Sensors**| VL53L0X ToF Sensors | $940\text{ nm}$ VCSEL Laser, $2000\text{ mm}$ Range | 4 | Front, Left, Right, Rear precision distance sensing |
 | **I2C Multiplexer** | TCA9548A Breakout | 8-Channel I2C Switch, Address `0x70` | 1 | Resolves `0x29` address conflict across 4 ToF sensors |
 | **IMU Sensor** | Adafruit BNO055 | 9-DOF Orientation Sensor Fusion, $100\text{ Hz}$ | 1 | Absolute yaw orientation for straight driving & turns |
-| **Vision Sensor** | Pi Camera Module 3 | 12MP Sony IMX708, $120^\circ$ Wide Angle | 1 | High-speed 60 FPS vision capture on CSI ribbon |
+| **Vision Sensor** | Pi Camera Module 3 | 12MP Sony IMX708, $120^\circ$ Wide Angle | 1 | Vision capture on CSI ribbon (640x360 at 30 FPS in the code) |
 | **Power Management**| Dual Buck Converters | LM2596 Adjustable Step-Down | 2 | Isolated 7.4V (Servo) and 3.3V (Logic) power rails |
 | **Battery Source** | 3S Li-ion Battery Pack | 11.1V Nominal, 3000mAh 18650 Pack | 1 | Central system power source |
 | **Chassis** | Modular Acrylic Plates | 5 mm Laser-Cut Acrylic Sheet | 3 | Layer 1, Layer 2, and Layer 3 structural frame decks |
@@ -386,7 +384,7 @@ Complete schematic schematics, KiCad source files, and wiring diagrams are catal
 | **10 Jul** | **Steering Design**| **Parallel Steering + Rear Diff** | Ackermann Steering Arms | Eliminates 3D-printed joint play ($10^\circ+$ slop) and reduces structural footprint. | Non-ideal turn radii. *Mitigation*: Compensated using soft slick rubber tires & rear diff. |
 | **18 Jul** | **Drive Motor** | **JGB37-520 Motor (320 RPM)** | EV3 Motor; Yellow TT Motor | High continuous torque, steel spur gearing, and quadrature encoders for exact distance stopping. | High load current (1.3A). *Mitigation*: Driven via 7semi MD10112 MOSFET driver off 12V rail. |
 | **25 Jul** | **Drive Shafts** | **3D-Printed PETG (100% Infill)** | Standard PLA Filament | Superior layer adhesion and torsional flexibility under instant motor start/stop cycles. | Requires higher print nozzle temperature ($240^\circ\text{C}$). *Mitigation*: PLA sheared in 10 cycles; PETG survived >100. |
-| **05 Aug** | **Compute Architecture**| **Pi 5 + ESP32-C3 Dual Split** | Single Raspberry Pi 5 | Separates real-time 100 Hz control loop from heavy 60 FPS computer vision to eliminate OS latency. | Requires UART packet protocol. *Mitigation*: Implemented 115200 baud serial protocol with watchdog. |
+| **05 Aug** | **Compute Architecture**| **Pi 5 + ESP32-C3 Dual Split** | Single Raspberry Pi 5 | Separates real-time 100 Hz control loop from heavy computer vision to eliminate OS latency. | Requires UART packet protocol. *Mitigation*: Implemented 115200 baud serial protocol with watchdog. |
 
 ---
 
@@ -447,9 +445,9 @@ In the Obstacle Round, the vehicle runs [`src/obstacle_round/pi/main.py`](./src/
 ```mermaid
 graph TD
     subgraph Raspberry Pi 5 Master Vision Loop
-        A1[Capture Camera Frame 60 FPS] --> A2[Crop ROI Track Floor Area]
-        A2 --> A3[Perform HSV Segmentation for Red/Green/Magenta]
-        A3 --> A4[Find Largest Contour & Pixel Center X]
+        A1[Capture Camera Frame] --> A2[Letterbox to 320x320]
+        A2 --> A3[Run YOLOv8n Pillar Detector]
+        A3 --> A4[Take Largest Box: Colour, Position, Distance]
         A4 --> A5{Pillar Detected?}
         A5 -- Red Pillar --> A6[Steer Right: Target Side Offset]
         A5 -- Green Pillar --> A7[Steer Left: Target Side Offset]
@@ -470,26 +468,25 @@ graph TD
 
 ---
 
-### HSV Vision Segmentation & Pillar Detection Pipeline
+### YOLO Pillar Detection Pipeline
 
 ```mermaid
 graph LR
-    A[Raw BGR Frame] --> B[HSV Conversion]
-    B --> C1[Red Mask: H 0-10 & 160-180]
-    B --> C2[Green Mask: H 35-85]
-    C1 --> D1[Morphological Noise Removal]
-    C2 --> D2[Morphological Noise Removal]
-    D1 --> E1[Contour Extraction & Area Filter]
-    D2 --> E2[Contour Extraction & Area Filter]
-    E1 --> F1[Select Max Height Contour: Red Pillar]
-    E2 --> F2[Select Max Height Contour: Green Pillar]
-    F1 & F2 --> G[Compare Red vs Green Area -> Select Nearest Pillar]
+    A[Camera Frame] --> B[Letterbox to 320x320]
+    B --> C[YOLOv8n Model: wro_det320.onnx]
+    C --> D[Confidence and Overlap Filter]
+    D --> E[Size and Shape Filter]
+    E --> F[Hue Check on Red Boxes]
+    F --> G[Largest Box is Nearest Pillar]
 ```
 
-- **HSV Threshold Calibration**:
-  - **Red Pillar**: `Hue: [0-10, 160-180]`, `Saturation: [120-255]`, `Value: [70-255]`.
-  - **Green Pillar**: `Hue: [35-85]`, `Saturation: [80-255]`, `Value: [50-255]`.
-  - **Magenta Line**: `Hue: [140-160]`, `Saturation: [100-255]`, `Value: [100-255]`.
+- **Model**: YOLOv8n, 320x320 input, run with ONNX Runtime on the Pi 5's CPU. It is trained on three classes (Green, Magenta, Red); only Red and Green are used at the moment.
+- **Filters** (all set in [`config.py`](./src/obstacle_round/pi/config.py)):
+  - **Confidence**: at least `0.5`, with overlapping boxes removed at IoU `0.45`.
+  - **Shape**: boxes under `0.15%` of the frame, or more than `1.3` times as wide as they are tall, are dropped. These are usually lines on the mat.
+  - **Hue check**: a box called Red is kept only if its median hue is `0-10` or `168-179`. This rejects the orange mat line, and it is the only place the detector uses HSV colour.
+- **Distance**: estimated from the height of the box, or from its width if the frame cuts the pillar off.
+- **Code**: [`vision.py`](./src/obstacle_round/pi/vision.py). [Version 1](../v1/README.md) used HSV colour thresholds instead.
 - **Navigation Rules**:
   - **Red Pillars**: Must be passed on the **Right** side ($\text{Servo Angle} = 90^\circ + \Delta\theta$).
   - **Green Pillars**: Must be passed on the **Left** side ($\text{Servo Angle} = 90^\circ - \Delta\theta$).
@@ -547,7 +544,8 @@ void driveExactDistance(int target_mm, float target_heading) {
   - `Adafruit_BNO055.h` — 9-DOF Orientation Sensor Fusion API
   - `Adafruit_NeoPixel.h` — WS2812B Status Strip Controller
 - **Python 3 Vision Dependencies (Raspberry Pi 5)**:
-  - `opencv-python` (`cv2`) — Real-time Computer Vision Library
+  - `onnxruntime` — Runs the YOLO pillar detection model
+  - `opencv-python` (`cv2`) — Image resizing, box filtering and drawing
   - `numpy` — Fast Matrix & Vector Operations
   - `pyserial` — Serial UART Interface
   - `picamera2` — Native Raspberry Pi Camera Module 3 API
@@ -565,7 +563,7 @@ void driveExactDistance(int target_mm, float target_heading) {
    - **Magenta**: Race Complete / Parking Sequence Finished.
 3. **Diagnostic Utilities**: hardware probes in [`src/obstacle_round/esp/`](./src/obstacle_round/esp/), offline logic tests in [`src/obstacle_round/pi/tools/`](./src/obstacle_round/pi/tools/), and two tools kept from [Version 1](../v1/src/obstacle_round/testing_calibration_codes/):
    - `rx_tx_test.ino`: Verifies UART communication baud rate and packet delivery integrity.
-   - `hsv_tuner.py`: Real-time interactive GUI tuner for setting HSV min/max thresholds under variable track lighting.
+   - `hsv_tuner.py`: GUI tuner for the HSV colour thresholds used in Version 1. Version 2's YOLO detector does not need it.
 
 ---
 
@@ -619,7 +617,7 @@ The transition from our Version 1 prototype to our Version 2 final vehicle resol
 | **Drive Shaft Construction** | 3D-Printed Standard PLA Filament. | 100% Infill High-Ductility PETG Filament. | Drive shaft operational lifespan increased from 8–12 acceleration cycles to >100 cycles without failure. |
 | **Camera Mounting** | Rigid static 3D-printed bracket. | Top-deck wide-angle CSI mast for Pi Camera Module 3 (Wide). | Expanded Field of View to 120°, eliminating visual blind spots within 150 cm horizon. |
 | **Power Infrastructure** | Single shared battery power rail supplying logic and motors. | Isolated 3-Domain Power Architecture (12V Motor, 7.4V Servo, 3.3V/5V Logic). | Logic rail voltage stabilized at 5.02V / 3.31V with 0 brownouts across 100+ stress cycles. |
-| **Pillar Avoidance Pipeline** | Basic color boundary tracking. | High-Speed OpenCV HSV Color Segmentation (60 FPS) + ToF Barrier Override. | Pillar classification reliability reached 100% across ambient lighting shifts (200 to 800 lux). |
+| **Pillar Avoidance Pipeline** | Basic color boundary tracking. | YOLOv8n pillar detector (about 18 FPS on the Pi 5) + ToF Barrier Override. | No colour thresholds to retune by hand when the lighting changes. |
 
 ### GitHub Repository Guide
 
@@ -627,7 +625,7 @@ The transition from our Version 1 prototype to our Version 2 final vehicle resol
 To build a physical replica of the robot, start by downloading the 3D models located in the `models/` folder (`.stl` files) and 3D-printing them using durable materials like PLA or PETG. Next, consult the circuit diagrams and wiring guides in the `schemes/` directory to safely assemble the electrical components—connecting the microcontrollers, motor drivers, power distribution systems, and sensors (such as cameras, encoders, and IMUs) according to the specified pinouts.
 
 #### 2. Software Setup & Code Calibration
-Once the physical structure is assembled, clone the repository to your robot’s onboard computer (e.g., Raspberry Pi or microcontroller host) and install all required libraries. Before attempting a full run, perform initial sensor and motor calibration by testing isolated scripts in the repository—adjusting parameters like camera exposure, HSV color thresholds for object/line detection, and PID controller values in the configuration files to match your local lighting and track conditions.
+Once the physical structure is assembled, clone the repository to your robot’s onboard computer (e.g., Raspberry Pi or microcontroller host) and install all required libraries. Before attempting a full run, perform initial sensor and motor calibration by testing isolated scripts in the repository—adjusting parameters like camera exposure, the YOLO confidence threshold (`BLOCK_CONF`), and PID controller values in the configuration files to match your local lighting and track conditions.
 
 #### 3. Execution & Strategic Customization
 With calibration complete, run the main control script to initialize the Finite State Machine and start autonomous routines. Rather than simply copying the project, treating this repository as an extensible base enables teams to modify state machine logic, refine navigation algorithms, or redesign specific structural parts—allowing them to tailor the robot to their own strategy while adhering to WRO rules and learning open-source robotics engineering practices.
