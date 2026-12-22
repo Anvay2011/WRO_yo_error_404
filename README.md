@@ -6,6 +6,8 @@
 
 # Yo_Error_404 — WRO Future Engineers 2026
 
+▶️ **[Watch our car testing at the WRO Asia Pacific Open 2026](https://youtu.be/ulBO7yolLjc)**
+
 Welcome to the official GitHub repository for **Team Yo_Error_404** (representing **The International School Bangalore** and **National Public School Koramangala**), competing in the **WRO Future Engineers 2026** competition.
 
 ---
