@@ -996,9 +996,9 @@ and executes the speed/steering commands calculated by `main.py`.
 | `wrap180(yaw - start_yaw)` | `_park_turned(d)` = `self.lock * heading_error(d["yaw"], self.park_hdg0)` | Positive in the exit direction |
 | `abs(ticks - stage_ticks0) / TICKS_PER_CM` | `_park_gone()` = `abs(self.ticks - self.park_ticks0) / TICKS_PER_CM` | Distance traveled in the current step |
 | `config.SERVO_CENTER` (87) | `self._straight_servo()` (90 + trim) | True straight steering angle |
-| `config.STEER_LOCK_DEG` (50) | `park_steer_deg` (50 on the car per PARAMS.html; fallback 53) | Sharp steering angle offset |
+| `config.STEER_LOCK_DEG` (50) | `park_steer_deg` (50 on the car per SPEC; fallback 53) | Sharp steering angle offset |
 | 90° target across lane | `park_turn_deg` 90 | Exit swing angle |
-| `config.FORWARD_CM` / `STRAIGHT_CM` | `park_forward_cm` (**80** on the car per PARAMS.html; fallback 30) | Straight forward leg |
+| `config.FORWARD_CM` / `STRAIGHT_CM` | `park_forward_cm` (**80** on the car per SPEC; fallback 30) | Straight forward leg |
 | Reverse leg | `park_back_cm` 20 | Reverse straight before straightening up |
 | `config.EXIT_SPEED` (75) | `park_speed` (90 on dashboard) | Motor PWM speed during parking |
 | `ParkingController.step()` stages | `self.park_step` going 1 → 2 → 3 → 4 → 0 | Tick-based state machine (~50 Hz) |
@@ -1159,10 +1159,10 @@ uses it, which way to move it, and what it interacts with. It is split into:
 - **[4.3–4.11 The sliders, group by group](#43-group-0--leaving-the-parking-bay)**: every slider, in the same order as the dashboard
 - **[4.12 Constants in `config.py`](#412-constants-in-configpy-no-slider-edit--deploy)**: settings with no slider, which need a code edit
 - **[4.13 Parameters that do nothing](#413-parameters-that-do-nothing-right-now-traps)**: traps to avoid
-- **[4.14 The reference docs win](#414-the-reference-docs-win)**: PARAMS.html and SPEC are authoritative
+- **[4.14 The reference docs win](#414-the-reference-docs-win)**: SPEC is authoritative
 
 "Current" values are from `obstacle_round/pi/params.json` in the repo. **Where
-[`docs/PARAMS.html`](docs/PARAMS.html) or [`SPEC.md`](SPEC.md) give a different value, theirs is the one to use (see 4.14).**
+[`SPEC.md`](SPEC.md) gives a different value, that is the one to use (see 4.14).**
 `deploy.sh` copies the Pi's file back into the repo each time it runs, so this
 is the last tuning that was saved. Where `params.json` has no entry, the
 default from `config.DEFAULT_PARAMS` applies, and it is marked *(default)*.
@@ -1295,12 +1295,12 @@ number is also the heading held during steps 2–3. Step 4 always swings back to
 - ↓ to 60–70 for a shallower, longer exit. It needs more `park_forward_cm` to get clear.
 - The swing ends on a **threshold crossing**, so it will overshoot by a few degrees at speed. That is expected.
 
-### `park_steer_deg`: **50 on the car** (PARAMS.html) · fallback 53 · range 10–55
+### `park_steer_deg`: **50 on the car** (SPEC) · fallback 53 · range 10–55
 Wheel lock for both swings: `servo = 87 ± 50` = **137 / 37**. 53 is the
 maximum (87 + 53 = 140); anything larger gets clamped at 140 on the right.
 - ↓ = a wider circle, which needs more room in the bay.
 
-### `park_forward_cm`: **80 cm on the car** (PARAMS.html / SPEC) · fallback 30 · range 0–200
+### `park_forward_cm`: **80 cm on the car** (SPEC) · fallback 30 · range 0–200
 Step 2: drive forward this far (encoder), holding `park_turn_deg` with
 `steer = 87 + lock × clamp(1.2 × error, ±20)`.
 This is the leg that carries the car clear of the bay into the lane. Raise it if
@@ -1695,23 +1695,21 @@ knowing are listed here.**
 
 ## 4.14 The reference docs win
 
-[`docs/PARAMS.html`](docs/PARAMS.html) and [`SPEC.md`](SPEC.md) /
-[`docs/SPEC.html`](docs/SPEC.html) are **the authoritative reference** for
-values and behaviour on the car. If this guide disagrees with them, **they
-win**. This guide explains *how the code uses* each value. Those pages say
-*what the value is and should be*.
+[`SPEC.md`](SPEC.md) is **the authoritative reference** for values and
+behaviour on the car. If this guide disagrees with it, **SPEC wins**. This
+guide explains *how the code uses* each value. SPEC says *what the value is
+and should be*.
 
 Values where they differ from the `config.py` fallbacks quoted elsewhere in this guide:
 
-| Parameter | PARAMS / SPEC (use this) | `config.py` fallback |
+| Parameter | SPEC (use this) | `config.py` fallback |
 |---|---|---|
 | `park_forward_cm` | **80 cm** | 30 |
 | `park_steer_deg` | **50°** | 53 |
 | Run past the pillar (`dodge_past_cm` + extra) | **Green 62 / Red 57 cm** | — |
 | Swing back in | **Green turn-out + 6 / Red turn-out + 3** | — |
 
-When you change a parameter, update PARAMS.html and republish it, as
-[`docs/README.md`](docs/README.md) says.
+When you change a parameter, update [`SPEC.md`](SPEC.md) too.
 
 ---
 

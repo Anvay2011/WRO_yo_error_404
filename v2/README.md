@@ -401,7 +401,7 @@ Complete schematic schematics, KiCad source files, and wiring diagrams are catal
 
 ### Open Challenge Round State Machine & Flowcharts
 
-In the Open Round, the **ESP32-C3 Super Mini** executes firmware file [`src/open_round/Open_Round.ino`](./src/open_round/Open_Round.ino):
+In the Open Round, the **ESP32-C3 Super Mini** executes firmware file [`final_open_round_working.ino`](./src/open_round/final_open_round_working/final_open_round_working.ino) (the original open-round sketch, kept unmodified, is [`Working_Open_Round_V2_FE.ino`](./src/open_round/Working_Open_Round_V2_FE/Working_Open_Round_V2_FE.ino)):
 
 ```mermaid
 graph TD
@@ -442,7 +442,7 @@ graph TD
 
 ### Obstacle Challenge Round State Machine & Vision Flowcharts
 
-In the Obstacle Round, the vehicle runs [`src/obstacle_round/Raspberry_Pi_Code_Master.py`](./src/obstacle_round/Raspberry_Pi_Code_Master.py) on the Pi 5 and [`src/obstacle_round/ESP_Code_Slave.ino`](./src/obstacle_round/ESP_Code_Slave.ino) on the ESP32-C3:
+In the Obstacle Round, the vehicle runs [`src/obstacle_round/pi/main.py`](./src/obstacle_round/pi/main.py) on the Pi 5 and [`open_slave.ino`](./src/obstacle_round/esp/open_slave/open_slave.ino) on the ESP32-C3. A frozen, known-good snapshot is in [`final_obstacle_round_v1/`](./src/obstacle_round/final_obstacle_round_v1/):
 
 ```mermaid
 graph TD
@@ -563,7 +563,7 @@ void driveExactDistance(int target_mm, float target_heading) {
    - **Cyan**: Normal Operation / Straightaway Wall-Centering Drive.
    - **Orange**: Turn Sequence Executing.
    - **Magenta**: Race Complete / Parking Sequence Finished.
-3. **Diagnostic Utilities ([`src/obstacle_round/testing_calibration_codes/`](./src/obstacle_round/testing_calibration_codes/))**:
+3. **Diagnostic Utilities**: hardware probes in [`src/obstacle_round/esp/`](./src/obstacle_round/esp/), offline logic tests in [`src/obstacle_round/pi/tools/`](./src/obstacle_round/pi/tools/), and two tools kept from [Version 1](../v1/src/obstacle_round/testing_calibration_codes/):
    - `rx_tx_test.ino`: Verifies UART communication baud rate and packet delivery integrity.
    - `hsv_tuner.py`: Real-time interactive GUI tuner for setting HSV min/max thresholds under variable track lighting.
 
