@@ -1,4 +1,4 @@
-# Pi master: open round (3 laps, no pillars)
+# Pi master: obstacle round
 
 | File | What it does |
 |---|---|

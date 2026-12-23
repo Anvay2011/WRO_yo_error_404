@@ -1,0 +1,8 @@
+# Raspberry Pi 5, Raspberry Pi OS 64-bit Bookworm.
+# For a CSI camera also run: sudo apt install -y python3-picamera2
+numpy
+onnxruntime
+opencv-python
+Pillow          # OLED status panel (oled.py)
+pyserial
+smbus2          # OLED status panel (oled.py)

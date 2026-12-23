@@ -11,7 +11,7 @@ Every number below was read from the live car, not from memory.
 
 | | |
 |---|---|
-| **Master** | Raspberry Pi 5, `pi@error404.local`, user `pi`, password `pi` |
+| **Master** | Raspberry Pi 5, `pi@error404.local`, user `pi` |
 | **Slave** | ESP32‑**C3** Super Mini over USB (`/dev/ttyACM0`) |
 | **Drive** | MD10112 brushed motor driver |
 | **Steering** | DS3218 servo |

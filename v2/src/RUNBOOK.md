@@ -4,7 +4,7 @@ Everything you need on the day, assuming there is no network at the venue and
 nobody can SSH in from outside. Commands marked **UNTESTED** have not been run
 on this Pi — try them at home before you travel.
 
-Pi login: `pi` / sudo password `pi`. The Pi is called `ERROR404`.
+Pi login: user `pi`, with the password set on your own Pi. The Pi is called `ERROR404`.
 
 ---
 
@@ -15,7 +15,7 @@ Three ways, best first.
 ### a) The Pi makes its own hotspot, laptop joins it — **tested 2026-09-26**
 
 Already set up on ERROR404 (NetworkManager profile `Hotspot`: SSID
-**ERROR404**, password `wro2026team`, 2.4 GHz ch 6, Pi at 10.42.0.1). It is a
+**ERROR404**, 2.4 GHz ch 6, Pi at 10.42.0.1). It is a
 **fallback**: autoconnect priority -10, below every saved Wi-Fi, so at boot the
 Pi joins a known network if one is in range and only starts the hotspot when
 none is. Once on the hotspot it stays there until reboot or you switch.
@@ -39,7 +39,7 @@ nmcli connection show                      # list every saved connection
 Recreate it from scratch if the profile is ever lost:
 
 ```bash
-sudo nmcli device wifi hotspot ifname wlan0 con-name Hotspot ssid ERROR404 password wro2026team
+sudo nmcli device wifi hotspot ifname wlan0 con-name Hotspot ssid ERROR404 password "<PASSWORD>"
 sudo nmcli connection modify Hotspot 802-11-wireless.channel 6 ipv4.addresses 10.42.0.1/24 \
      connection.autoconnect yes connection.autoconnect-priority -10
 ```

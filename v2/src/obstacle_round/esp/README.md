@@ -7,8 +7,8 @@ The Pi is the master. This sketch only reads the sensors and applies the Pi's co
 - Sends `START` when the button is pressed and ignores commands before that (rule 9.14).
 - Stops the motor and centres the steering if the Pi is silent for 500 ms.
 - LED: red = init/error, yellow blinking = ToF/IMU missing, blue = waiting for START, green = running.
-- Pins, mux channels (ToF ch0 front, ch1 right, ch2 left, ch3 rear, BNO055 ch4) and the centring sweep are the same as the open round.
-- The motor is driven exactly like the open round: `analogWrite` on GPIO0, DIR (GPIO1) **HIGH = forward** (`MOTOR_FORWARD_LEVEL`).
+- Pins, mux channels (ToF ch0 front, ch1 left, ch2 right, ch3 rear, BNO055 ch4) and the centring sweep are the same as the open round.
+- The motor is driven exactly like the open round: `analogWrite` on GPIO1, DIR (GPIO0) **LOW = forward** (`MOTOR_FORWARD_LEVEL`).
 
 Upload from the Mac (repo root):
 

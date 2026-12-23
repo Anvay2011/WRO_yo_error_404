@@ -312,7 +312,7 @@ This is the Raspberry Pi side, and it is where all the driving decisions are mad
    ```
 3. **Install the Python libraries**:
    ```bash
-   pip install opencv-python numpy pyserial
+   pip install -r requirements.txt
    ```
    On newer versions of Raspberry Pi OS you may need to add `--break-system-packages` to that command.
 4. **Give yourself permission to use the serial port**, then reboot:

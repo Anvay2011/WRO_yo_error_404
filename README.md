@@ -43,6 +43,10 @@ This repository is organized into two primary versions documenting our complete 
 
 ---
 
+**Which v2 document to trust:** the [v2 README](./v2/README.md) is the design report. [`v2/src/SPEC.md`](./v2/src/SPEC.md) was read from the car on 25 September 2026, so where they differ, SPEC.md is right (USB Logitech C920 camera, no rear ToF sensor).
+
+---
+
 ## Directory Navigation & Structure
 
 | Directory | Vehicle Generation | Description & Included Artifacts |

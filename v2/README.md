@@ -8,6 +8,8 @@ Welcome to the official, primary documentation repository for **Team Yo_Error_40
 
 This repository serves as a fully detailed engineering report, containing complete mechanical design files, electrical schematics, power topologies, real-time control algorithms, computer vision pipelines, failure mode analyses, and empirical benchmark data.
 
+> **Final car vs. this report.** This report describes the design. On the car measured on 25 September 2026, the camera was a USB **Logitech C920** instead of the Pi Camera Module 3, and the **rear ToF sensor was not fitted**. [`src/SPEC.md`](./src/SPEC.md) lists what was on that car. The code works with either camera.
+
 ---
 
 ## Table of Contents
@@ -293,18 +295,22 @@ graph LR
 
 #### ESP32-C3 Pin Routing Table
 
+These are the pins in the final firmware ([`open_slave.ino`](./src/obstacle_round/esp/open_slave/open_slave.ino) and [`final_open_round_working.ino`](./src/open_round/final_open_round_working/final_open_round_working.ino)).
+
 | ESP32-C3 Pin | Routing Signal | Connected Hardware Subsystem | Signal Type / Protocol |
 |:-------------|:---------------|:-----------------------------|:-----------------------|
-| `GPIO 0` | `IN1_PIN` | 7semi MD10112 Motor Speed PWM | Output PWM (20 kHz) |
-| `GPIO 1` | `IN2_PIN` | 7semi MD10112 Motor Direction Control | Output Logic (HIGH/LOW) |
+| `GPIO 1` | `IN1_PIN` | 7semi MD10112 Motor Speed PWM | Output PWM |
+| `GPIO 0` | `IN2_PIN` | 7semi MD10112 Motor Direction Control | Output Logic (LOW = forward) |
+| `GPIO 4` | `ENC_A_PIN` | Wheel Encoder Channel A | Input (interrupt, rising edge) |
+| `GPIO 5` | `ENC_B_PIN` | Wheel Encoder Channel B | Input (direction) |
 | `GPIO 6` | `SERVO_PIN` | 20kg DS3218 Steering Servo PWM | Output PWM (50 Hz) |
 | `GPIO 7` | `NEOPIXEL_PIN` | WS2812B Status LED Strip Data | Output Digital One-Wire |
 | `GPIO 10` | `START_BTN_PIN` | Push Button Start Switch | Input (`INPUT_PULLUP`) |
 | `GPIO 8` | `I2C_SDA` | TCA9548A Multiplexer Data Line | I2C Bus (`0x70`) |
 | `GPIO 9` | `I2C_SCL` | TCA9548A Multiplexer Clock Line | I2C Bus (`0x70`) |
 | `TCA Ch 0` | `ToF_FRONT` | Front VL53L0X Laser Distance Sensor | I2C Sub-Channel (`0x29`) |
-| `TCA Ch 1` | `ToF_RIGHT` | Right VL53L0X Laser Distance Sensor | I2C Sub-Channel (`0x29`) |
-| `TCA Ch 2` | `ToF_LEFT` | Left VL53L0X Laser Distance Sensor | I2C Sub-Channel (`0x29`) |
+| `TCA Ch 1` | `ToF_LEFT` | Left VL53L0X Laser Distance Sensor | I2C Sub-Channel (`0x29`) |
+| `TCA Ch 2` | `ToF_RIGHT` | Right VL53L0X Laser Distance Sensor | I2C Sub-Channel (`0x29`) |
 | `TCA Ch 3` | `ToF_REAR` | Rear VL53L0X Laser Distance Sensor | I2C Sub-Channel (`0x29`) |
 | `TCA Ch 4` | `IMU_BNO055` | Adafruit BNO055 9-DOF Orientation Sensor | I2C Sub-Channel (`0x28`) |
 
@@ -341,8 +347,8 @@ Because all four VL53L0X sensors ship with a hardcoded I2C address (`0x29`), con
 graph TD
     ESP["ESP32-C3 Main I2C Bus (0x70)<br/>SDA: GPIO 8 | SCL: GPIO 9"] --> Mux["TCA9548A 8-Channel Multiplexer"]
     Mux -->|Channel 0| ToF_F["Front VL53L0X ToF (0x29)"]
-    Mux -->|Channel 1| ToF_R["Right VL53L0X ToF (0x29)"]
-    Mux -->|Channel 2| ToF_L["Left VL53L0X ToF (0x29)"]
+    Mux -->|Channel 1| ToF_L["Left VL53L0X ToF (0x29)"]
+    Mux -->|Channel 2| ToF_R["Right VL53L0X ToF (0x29)"]
     Mux -->|Channel 3| ToF_B["Rear VL53L0X ToF (0x29)"]
     Mux -->|Channel 4| IMU["Adafruit BNO055 IMU (0x28)"]
 ```
@@ -543,7 +549,7 @@ void driveExactDistance(int target_mm, float target_heading) {
   - `Adafruit_VL53L0X.h` — Laser Time-of-Flight Sensor API
   - `Adafruit_BNO055.h` — 9-DOF Orientation Sensor Fusion API
   - `Adafruit_NeoPixel.h` — WS2812B Status Strip Controller
-- **Python 3 Vision Dependencies (Raspberry Pi 5)**:
+- **Python 3 Vision Dependencies (Raspberry Pi 5)**, in [`requirements.txt`](./src/obstacle_round/pi/requirements.txt):
   - `onnxruntime` — Runs the YOLO pillar detection model
   - `opencv-python` (`cv2`) — Image resizing, box filtering and drawing
   - `numpy` — Fast Matrix & Vector Operations
