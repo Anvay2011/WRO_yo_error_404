@@ -26,14 +26,14 @@ Welcome to the official GitHub repository for **Team Yo_Error_404** (representin
 
 ### Team Member Profiles
 
-- **Rohan Mishra (Grade 10 — The International School Bangalore)**:
-  Rohan Mishra is a Grade 10 student situated at The International School Bangalore. He has been coding since he was a kid and holds a deep interest in STEM, vision processing algorithms, and basketball. Rohan brings prior competitive experience from an earlier WRO season as well as other national and international robotics events, including **MATE ROV 2026**. On Team Yo_Error_404, Rohan leads the computer vision processing pipeline, YOLO pillar detection on Version 2 (HSV color segmentation on Version 1), and high-level autonomous trajectory planning.
+- **Rohan Mishra (The International School Bangalore)**:
+  Rohan Mishra is a student situated at The International School Bangalore. He has been coding since he was a kid and holds a deep interest in STEM, vision processing algorithms, and basketball. Rohan brings prior competitive experience from an earlier WRO season as well as other national and international robotics events, including **MATE ROV 2026**. On Team Yo_Error_404, Rohan leads the computer vision processing pipeline, YOLO pillar detection on Version 2 (HSV color segmentation on Version 1), and high-level autonomous trajectory planning.
 
-- **Anvay Varshney (Grade 10 — National Public School, Koramangala)**:
-  Anvay Varshney is a Grade 10 student at National Public School, Koramangala, with a strong passion for robotics, programming, and mechanical engineering. He has been building and experimenting with technology from a young age and has competed in several national and international robotics competitions, including **MATE ROV**. Anvay has taken on leadership roles in robotics teams and at his school, where he actively mentors younger students to foster interest in STEM. On Team Yo_Error_404, Anvay serves as the Embedded Systems & Hardware Architecture Lead, heading 3D CAD mechanical modeling (in Onshape/KiCad), modular chassis fabrication, parallel steering linkage design, and microcontroller integration.
+- **Anvay Varshney (National Public School, Koramangala)**:
+  Anvay Varshney is a student at National Public School, Koramangala, with a strong passion for robotics, programming, and mechanical engineering. He has been building and experimenting with technology from a young age and has competed in several national and international robotics competitions, including **MATE ROV**. Anvay has taken on leadership roles in robotics teams and at his school, where he actively mentors younger students to foster interest in STEM. On Team Yo_Error_404, Anvay serves as the Embedded Systems & Hardware Architecture Lead, heading 3D CAD mechanical modeling (in Onshape/KiCad), modular chassis fabrication, parallel steering linkage design, and microcontroller integration.
 
-- **Ayansh Paliwal (Grade 9 — The International School Bangalore)**:
-  Ayansh Paliwal is a Grade 9 student at The International School Bangalore with a strong passion for robotics, electronics, and engineering. He has participated in numerous competitive robotics and technical events, including competitions organized by **IIT Kanpur**, **IIT Bombay**, and **MATE ROV**. Through these intensive hands-on experiences, Ayansh has developed strong practical skills in hardware prototyping, embedded programming, power electronics, and analytical problem-solving. On Team Yo_Error_404, Ayansh manages power system engineering (3-domain isolated power rails, step-down/step-up power distribution), sensor bus integration (I2C multiplexing, ToF laser timing, BNO055 IMU fusion), firmware development, and rigorous field testing.
+- **Ayansh Paliwal (The International School Bangalore)**:
+  Ayansh Paliwal is a student at The International School Bangalore with a strong passion for robotics, electronics, and engineering. He has participated in numerous competitive robotics and technical events, including competitions organized by **IIT Kanpur**, **IIT Bombay**, and **MATE ROV**. Through these intensive hands-on experiences, Ayansh has developed strong practical skills in hardware prototyping, embedded programming, power electronics, and analytical problem-solving. On Team Yo_Error_404, Ayansh manages power system engineering (3-domain isolated power rails, step-down/step-up power distribution), sensor bus integration (I2C multiplexing, ToF laser timing, BNO055 IMU fusion), firmware development, and rigorous field testing.
 
 ---
 
@@ -90,9 +90,9 @@ To explore or build either iteration of our vehicle:
 
 ## Team Roster & Acknowledgements
 
-- **Rohan Mishra** (Grade 10, The International School Bangalore) — Vision Processing, OpenCV Tuning, Control Algorithms
-- **Anvay Varshney** (Grade 10, National Public School Koramangala) — Embedded Systems Lead, Hardware Architecture, 3D Modeling
-- **Ayansh Paliwal** (Grade 9, The International School Bangalore) — Power System Design, Firmware Development, System Testing
+- **Rohan Mishra** (The International School Bangalore) — Vision Processing, OpenCV Tuning, Control Algorithms
+- **Anvay Varshney** (National Public School Koramangala) — Embedded Systems Lead, Hardware Architecture, 3D Modeling
+- **Ayansh Paliwal** (The International School Bangalore) — Power System Design, Firmware Development, System Testing
 
 Special thanks to **YoLab**, **WRO Association**, **India STEM Foundation**, our schools, and our families for their incredible support throughout our engineering journey.
 

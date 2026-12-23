@@ -647,20 +647,20 @@ With calibration complete, run the main control script to initialize the Finite 
 
 ### Team Member Bios & Technical Roles
 
-- **Rohan Mishra (Grade 10 — The International School Bangalore)**:
-  Rohan Mishra is a Grade 10 student situated at The International School Bangalore. He has been coding since he was a kid. He is interested in STEM, vision processing, and basketball and has participated in one earlier WRO season and other robotics competitions including MATE ROV 2026. On Team Yo_Error_404, Rohan is responsible for the computer vision pipeline, YOLO pillar detection, and high-level trajectory planning.
+- **Rohan Mishra (The International School Bangalore)**:
+  Rohan Mishra is a student situated at The International School Bangalore. He has been coding since he was a kid. He is interested in STEM, vision processing, and basketball and has participated in one earlier WRO season and other robotics competitions including MATE ROV 2026. On Team Yo_Error_404, Rohan is responsible for the computer vision pipeline, YOLO pillar detection, and high-level trajectory planning.
 
-- **Anvay Varshney (Grade 10 — National Public School, Koramangala)**:
-  Anvay Varshney is a Grade 10 student at National Public School, Koramangala, with a strong passion for robotics, programming, and engineering. He has been building and experimenting with technology from a young age and has participated in several national and international robotics competitions, including MATE ROV. He has also taken on leadership roles in robotics teams and at his school, where he mentors younger students and helps foster interest in STEM. On Team Yo_Error_404, Anvay serves as Embedded Systems & Hardware Lead, heading 3D CAD modeling, modular chassis fabrication, parallel steering linkage design, and structural integration.
+- **Anvay Varshney (National Public School, Koramangala)**:
+  Anvay Varshney is a student at National Public School, Koramangala, with a strong passion for robotics, programming, and engineering. He has been building and experimenting with technology from a young age and has participated in several national and international robotics competitions, including MATE ROV. He has also taken on leadership roles in robotics teams and at his school, where he mentors younger students and helps foster interest in STEM. On Team Yo_Error_404, Anvay serves as Embedded Systems & Hardware Lead, heading 3D CAD modeling, modular chassis fabrication, parallel steering linkage design, and structural integration.
 
-- **Ayansh Paliwal (Grade 9 — The International School Bangalore)**:
-  Ayansh Paliwal is a Grade 9 student at The International School Bangalore with a strong passion for robotics and engineering. He has participated in several robotics competitions and technical events, including competitions organized by IIT Kanpur, IIT Bombay, and MATE ROV. Through these experiences, he has developed practical skills in robotics, programming, electronics, and problem-solving. On Team Yo_Error_404, Ayansh oversees power management architecture (3-domain isolated power rails), sensor bus integration (I2C multiplexing, ToF laser timing, BNO055 IMU fusion), firmware development, and vehicle field testing.
+- **Ayansh Paliwal (The International School Bangalore)**:
+  Ayansh Paliwal is a student at The International School Bangalore with a strong passion for robotics and engineering. He has participated in several robotics competitions and technical events, including competitions organized by IIT Kanpur, IIT Bombay, and MATE ROV. Through these experiences, he has developed practical skills in robotics, programming, electronics, and problem-solving. On Team Yo_Error_404, Ayansh oversees power management architecture (3-domain isolated power rails), sensor bus integration (I2C multiplexing, ToF laser timing, BNO055 IMU fusion), firmware development, and vehicle field testing.
 
-| Member Name | Educational Institution | Grade | Primary Technical Responsibilities |
-|:------------|:------------------------|:------|:-----------------------------------|
-| **Rohan Mishra** | The International School Bangalore | Grade 10 | Computer Vision Pipelines, OpenCV Tuning, Trajectory Planning |
-| **Anvay Varshney** | National Public School Koramangala | Grade 10 | Embedded Systems Lead, 3D CAD Modeling, Parallel Steering |
-| **Ayansh Paliwal** | The International School Bangalore | Grade 9 | Power System Design, Firmware Development, Sensor Fusion |
+| Member Name | Educational Institution | Primary Technical Responsibilities |
+|:------------|:------------------------|:-----------------------------------|
+| **Rohan Mishra** | The International School Bangalore | Computer Vision Pipelines, OpenCV Tuning, Trajectory Planning |
+| **Anvay Varshney** | National Public School Koramangala | Embedded Systems Lead, 3D CAD Modeling, Parallel Steering |
+| **Ayansh Paliwal** | The International School Bangalore | Power System Design, Firmware Development, Sensor Fusion |
 
 ---
 
@@ -707,7 +707,7 @@ We are grateful to our school administration and faculty at **The International 
 
 We owe a special thanks to our mentors at **YoLab** for their exceptional guidance throughout this journey. Their technical mentorship, hands-on support, and consistent encouragement pushed us to think deeper, iterate faster, and aim higher. YoLab provided not just a platform to compete but a true engineering environment where we could experiment, fail, learn, and build with confidence. From early-stage prototyping and electrical debugging to refining our software architecture and competition strategy, the YoLab team was with us at every step. This project would not have reached the level it did without their dedication to nurturing our growth as young engineers.
 
-We extend our appreciation to our parents and families — **Mr. & Mrs. Paliwal**, **Mr. & Mrs. Mishra**, and **Mr. & Mrs. Varshney** — for their unwavering support throughout the long hours of prototyping, testing, and debugging, and for funding the hardware components that made our vehicle possible.
+We extend our appreciation to our parents and families for their unwavering support throughout the long hours of prototyping, testing, and debugging, and for funding the hardware components that made our vehicle possible.
 
 We acknowledge the **open-source community** at large — the developers behind Arduino, OpenCV, NumPy, pySerial, NewPing, and KiCad — whose freely available tools and libraries form the backbone of our entire hardware and software stack. Without the open-source ecosystem, a project of this complexity would not be feasible for a student team.
 

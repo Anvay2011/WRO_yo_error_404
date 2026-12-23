@@ -80,11 +80,11 @@ Three things we tried to get right in this repository:
 
 Our team has three members:
 
-| Member | Grade |
-|:-------|:------|
-| Ayansh Paliwal | Grade 9 |
-| Anvay Varshney | Grade 10 |
-| Rohan Mishra | Grade 10 |
+| Member |
+|:-------|
+| Ayansh Paliwal |
+| Anvay Varshney |
+| Rohan Mishra |
 
 We come from two different schools, The International School Bangalore and National Public School Koramangala, which meant most of our work had to be planned properly instead of happening in the same room. We used a project planning tool called Linear to keep track of tasks and split the work between software, hardware, 3D design and documentation, so everyone knew what they were responsible for and nothing got forgotten between meetings.
 
